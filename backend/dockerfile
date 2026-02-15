@@ -7,7 +7,7 @@ COPY FrontEnd/ ./
 RUN npm run build
 
 # Build the backend
-FROM golang:1.20 AS backend-builder
+FROM golang:1.26.0 AS backend-builder
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
@@ -15,7 +15,7 @@ COPY . .
 RUN go build -o main .
 
 # Create the final image
-FROM golang:1.20
+FROM golang:1.26.0
 WORKDIR /app
 COPY --from=backend-builder /app/main .
 COPY --from=frontend-builder /frontend/build /app/FrontEnd/public
